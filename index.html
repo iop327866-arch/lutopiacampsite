@@ -585,30 +585,56 @@
         opt_inc_dt392: "(含 大馳 DT392)", opt_inc_starcraft: "(含 StarCraft 美式復古拖車)", opt_inc_room: "(含 錄托邦民宿房間)", opt_inc_both_rv: "(含 StarCraft + DT392)", opt_inc_room_starcraft: "(含 StarCraft + 民宿房間)", opt_inc_room_dt392: "(含 DT392 + 民宿房間)", opt_group_contact: "(團體請洽官方)"
       },
       en: {
-        loading: "Loading...", calc_title: "🌲 Camping Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent",
-        important_notice: "Important Notice:", checkin_time_val: "⏰ Check-in: After 14:00", checkin_time_val_room: "🏡 Check-in: After 15:00",
-        dont_early: "(No early check-in)", eco_policy_label: "Eco-friendly:", eco_policy_desc: "No disposable amenities.",
-        label_type: "Type:", select_placeholder: "Select...", label_unit_qty: "Quantity:",
-        group_camping: "⛺ Camping", group_rental: "🚐 Rental", group_full: "🎉 Full Booking", group_venue: "🎪 Venue", group_bike: "🚲 Services",
-        label_date: "Date:", date_placeholder: "Select dates...", label_time: "Time:", time_placeholder: "Select time...",
-        label_nights: "Nights:", addon_title: "➕ Add-ons",
-        btn_calc: "Calculate", btn_reset: "Reset", result_title: "Result",
+        loading: "Loading...", calc_title: "🌲 Camping Fee Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent / 1 canopy",
+        important_notice: "Important Notice:", checkin_time_label: "Check-in:", checkin_time_val: "⏰ Campsite Check-in: After 14:00 (No early arrivals)", checkin_time_val_room: "🏡 B&amp;B Check-in: After 15:00 (Early luggage drop allowed, please notify us)",
+        dont_early: "(No early check-in)", eco_policy_label: "Eco Policy:", eco_policy_desc: "♻️ Eco-friendly: No disposable amenities (please bring your own towel &amp; toothbrush)",
+        label_type: "Type:", select_placeholder: "Select type...", label_unit_qty: "Quantity (tent/car/room):",
+        group_camping: "⛺ Camping Mode", group_rental: "🚐 Equipment-Free Rental / B&amp;B", group_full: "🎉 Full Venue Booking", group_venue: "🎪 Venue Hourly Rental", group_bike: "🚲 Services",
+        opt_tent: "Self-pitched Tent", opt_moto: "Moto / Bike Camping", opt_solo: "Solo Tent", opt_car: "Car Camping / Hitch Trailer", opt_camper: "Self-propelled RV / Caravan",
+        opt_starcraft: "Lutopia StarCraft Vintage RV", opt_dt392: "Lutopia DT392 Camping Trailer", opt_room: "Lutopia B&amp;B Room",
+        opt_full_basic: "Venue Only", opt_full_vans: "Venue + 2 RVs", opt_full_all: "Venue + 2 RVs + Room", opt_venue_hourly: "Venue Hourly Rental", opt_bicycle: "Bicycle Rental",
+        label_date: "Date:", date_placeholder: "Click to select dates...", label_time: "Estimated arrival / pick-up time:", time_placeholder: "Select time...",
+        label_nights: "Nights (auto):", label_rental_scheme: "Rental Hours:", label_bike_qty: "Quantity:", label_bike_scheme: "Rental Plan:",
+        addon_title: "➕ Add-ons (People / Visitors)", label_extra_people: "Extra Person (+$300/person) <br><small style='color:#888;'>*Free for under Grade 1</small>", label_visitor: "Visitor ($100/person, leave by 23:00):",
+        cb_night_rush: "Night Arrival (20:00–23:00 check-in)", cb_ac: "AC Usage (+$100/night)", cb_pet: "Bring Pet (+$100/night)",
+        btn_calc: "Calculate", btn_reset: "Reset", result_title: "Estimate",
         res_base: "Base Price:", res_addon: "Add-ons:", res_rush: "Night Rush:", res_ac: "AC Fee:", res_discount: "Discount:", res_total: "Total:",
-        customer_info_title: "📝 Customer Info", btn_submit: "Submit Order",
-        confirm_room_policy: "🛑【Please Confirm】\n\n1. Check-in: After 15:00.\n2. Eco-friendly: No disposable amenities.\n\nDo you accept and wish to proceed?"
+        customer_info_title: "📝 Booking Details", ph_name: "Your Name (required)", ph_phone: "Phone Number (required)", ph_note: "Notes (e.g. camping info, cyclist height...)", btn_submit: "🚀 Confirm & Submit", alert_fill: "Please fill in your name and phone number.",
+        confirm_room_policy: "🛑【Please Confirm Before Booking】\n\n1. 🏡 B&B Check-in: After 15:00\n   (Early luggage drop OK, please notify us)\n\n2. ♻️ Eco-friendly: No disposable amenities\n   (Please bring your own towel & toothbrush)\n\nDo you accept and wish to proceed?",
+        rule_title_basic: "🔷 Pricing & Camp Rules", rule_sub_price: "💰 Site Pricing", rule_li_unit: "<strong>Basic Unit:</strong> 4 pax / 1 car / 1 tent / 1 canopy", rule_li_add_person: "<strong>Extra Person:</strong> +$300/person (Free for under Grade 1)", rule_li_add_car: "<strong>Extra Car:</strong> +$300/car (trailers excluded)", rule_li_visitor: "<strong>Visitor:</strong> $100/person, must leave by 23:00",
+        rule_sub_tent: "⛺ Tent & AC Rules", rule_li_big_tent: "<strong>Large Tents:</strong> Please book <strong>2 spots</strong> for large tents (Shrine, Monster, 5×8 tarps, etc.)", rule_li_ac_fee: "<strong>AC Usage:</strong> +$100/night for in-car or in-tent AC", rule_li_warning: "Unannounced large tents will be refused setup on-site.",
+        rule_sub_rush: "🌙 Night Arrival", rule_li_rush_time: "<strong>Time:</strong> Arrive after 20:00, set up by 23:30", rule_li_rush_price: "<strong>Fee:</strong> Varies by site type. Please use the calculator.", rule_li_rush_rv: "🚐 Self-driven RV night arrival: 20% discount",
+        rule_noise_title: "🚫 Noise Policy (Strictly Enforced)", rule_noise_head: "⚠️ After 22:30<br>Strictly Prohibited:", rule_noise_list: "❌ Karaoke<br>❌ Playing Music<br>❌ Loud Noise", rule_noise_punish: "‼️ Violators will be asked to leave ‼️<br>🚫 No refund",
+        rule_title_policy: "⚠️ Cancellation Policy & Payment", rule_sub_refund: "📅 Refund Policy", ref_14: "14+ days prior", ref_desc_14: "Full refund (less fee) or reschedule", ref_10: "10–13 days prior", ref_desc_10: "70% refund (pay difference within 2 days)", ref_7: "7–9 days prior", ref_desc_7: "50% refund", ref_4: "4–6 days prior", ref_desc_4: "25% refund", ref_1: "1–3 days prior", ref_desc_1: "No refund",
+        pricing_title: "Exclusive Full-Venue Packages", pricing_desc: "Choose your size — special rates for weekdays, weekends &amp; holidays",
+        plan_a_title: "Plan A: Venue Only", plan_b_title: "Plan B: Venue + RVs", plan_c_title: "Plan C: Luxury Full Package", btn_book_a: "Book Plan A", btn_book_b: "Book Plan B", btn_book_c: "Book Plan C",
+        opt_inc_dt392: "(incl. DT392)", opt_inc_starcraft: "(incl. StarCraft Vintage RV)", opt_inc_room: "(incl. B&amp;B Room)", opt_inc_both_rv: "(incl. StarCraft + DT392)", opt_inc_room_starcraft: "(incl. StarCraft + Room)", opt_inc_room_dt392: "(incl. DT392 + Room)", opt_group_contact: "(Groups: Contact Us)"
       },
       jp: {
-        loading: "読み込み中...", calc_title: "🌲 キャンプ料金計算", basic_unit: "単位：4人 / 1車 / 1テント",
-        important_notice: "重要なお知らせ：", checkin_time_val: "⏰ チェックイン：14:00以降", checkin_time_val_room: "🏡 チェックイン：15:00以降",
-        dont_early: "(アーリーチェックイン不可)", eco_policy_label: "エコポリシー：", eco_policy_desc: "使い捨てアメニティなし",
-        label_type: "タイプ：", select_placeholder: "選択...", label_unit_qty: "数量：",
-        group_camping: "⛺ キャンプ", group_rental: "🚐 レンタル", group_full: "🎉 貸切", group_venue: "🎪 会場", group_bike: "🚲 サービス",
-        label_date: "日付：", date_placeholder: "日付を選択...", label_time: "時間：", time_placeholder: "時間を選択...",
-        label_nights: "宿泊数：", addon_title: "➕ 追加オプション",
-        btn_calc: "計算する", btn_reset: "リセット", result_title: "計算結果",
-        res_base: "基本料金：", res_addon: "追加料金：", res_rush: "前泊料金：", res_ac: "エアコン：", res_discount: "割引：", res_total: "合計金額：",
-        customer_info_title: "📝 予約情報", btn_submit: "予約を確定する",
-        confirm_room_policy: "🛑【ご確認ください】\n\n1. チェックイン: 15:00以降。\n2. エコポリシー: 使い捨てアメニティなし。\n\n同意して予約を続行しますか？"
+        loading: "読み込み中...", calc_title: "🌲 キャンプ料金計算", basic_unit: "基本単位：4名 / 1台 / 1テント / 1タープ",
+        important_notice: "重要なお知らせ：", checkin_time_label: "チェックイン：", checkin_time_val: "⏰ チェックイン：14:00以降（早着不可）", checkin_time_val_room: "🏡 チェックイン：15:00以降（早めの荷物預かりは要連絡）",
+        dont_early: "（アーリーチェックイン不可）", eco_policy_label: "エコポリシー：", eco_policy_desc: "♻️ エコ宿泊：使い捨てアメニティなし（タオル・歯ブラシはご持参ください）",
+        label_type: "タイプ：", select_placeholder: "タイプを選択...", label_unit_qty: "数量（テント/車/部屋）：",
+        group_camping: "⛺ キャンプモード", group_rental: "🚐 装備なしレンタル / 民宿", group_full: "🎉 貸切宿泊", group_venue: "🎪 会場時間貸し", group_bike: "🚲 サービス",
+        opt_tent: "自分のテント設営", opt_moto: "バイク・自転車キャンプ", opt_solo: "ソロテント", opt_car: "車中泊・ヒッチトレーラー", opt_camper: "マイキャンピングカー（自走式）",
+        opt_starcraft: "錄托邦 StarCraft ビンテージRV", opt_dt392: "錄托邦 大馳 DT392 キャンピングカー", opt_room: "錄托邦 ゲストルーム",
+        opt_full_basic: "会場のみ", opt_full_vans: "会場 + RV 2台", opt_full_all: "会場 + RV 2台 + 部屋", opt_venue_hourly: "会場時間貸しレンタル", opt_bicycle: "自転車レンタル",
+        label_date: "日付：", date_placeholder: "日付を選択してください...", label_time: "到着 / 受け取り予定時間：", time_placeholder: "時間を選択...",
+        label_nights: "宿泊数（自動）：", label_rental_scheme: "レンタル時間プラン：", label_bike_qty: "台数：", label_bike_scheme: "レンタルプラン：",
+        addon_title: "➕ 追加オプション（人数 / 訪問者）", label_extra_people: "追加人数（+$300/名）<br><small style='color:#888;'>*小1以下無料</small>", label_visitor: "訪問者（$100/名、23:00前退場）：",
+        cb_night_rush: "夜間到着（20:00〜23:00チェックイン）", cb_ac: "エアコン使用（+$100/泊）", cb_pet: "ペット同伴（+$100/泊）",
+        btn_calc: "計算する", btn_reset: "リセット", result_title: "料金見積もり",
+        res_base: "基本料金：", res_addon: "追加料金：", res_rush: "夜間到着料金：", res_ac: "エアコン料金：", res_discount: "割引：", res_total: "合計金額：",
+        customer_info_title: "📝 予約情報", ph_name: "お名前（必須）", ph_phone: "電話番号（必須）", ph_note: "その他ご要望（キャンプ情報、自転車利用者の身長など）", btn_submit: "🚀 予約を確定する", alert_fill: "お名前と電話番号をご入力ください。",
+        confirm_room_policy: "🛑【ご予約前にご確認ください】\n\n1. 🏡 チェックイン：15:00以降\n   （早めの荷物預かり可、事前にご連絡ください）\n\n2. ♻️ エコポリシー：使い捨てアメニティなし\n   （タオル・歯ブラシはご持参ください）\n\n同意して予約を続行しますか？",
+        rule_title_basic: "🔷 料金・キャンプ規則", rule_sub_price: "💰 サイト料金", rule_li_unit: "<strong>基本単位：</strong>4名 / 1台 / 1テント / 1タープ", rule_li_add_person: "<strong>追加人数：</strong>1名 +$300（小1以下無料）", rule_li_add_car: "<strong>追加車両：</strong>1台 +$300（トレーラー除く）", rule_li_visitor: "<strong>訪問者：</strong>$100/名、23:00前退場",
+        rule_sub_tent: "⛺ テント・エアコン規則", rule_li_big_tent: "<strong>大型テント：</strong>大型は<strong>2サイト予約</strong>してください（神殿・モンスター・5×8タープなど）", rule_li_ac_fee: "<strong>エアコン：</strong>車内・テント内使用で +$100/泊", rule_li_warning: "事前に大型テントの申告がない場合、現地で設営禁止となります。",
+        rule_sub_rush: "🌙 夜間到着サービス", rule_li_rush_time: "<strong>時間：</strong>20:00以降チェックイン、23:30までに設営完了", rule_li_rush_price: "<strong>料金：</strong>サイトによって異なります。計算機をご確認ください。", rule_li_rush_rv: "🚐 マイキャンピングカーの夜間到着は2割引",
+        rule_noise_title: "🚫 騒音規制（厳格に実施）", rule_noise_head: "⚠️ 22:30以降<br>厳禁：", rule_noise_list: "❌ カラオケ<br>❌ 音楽再生<br>❌ 大声・騒音", rule_noise_punish: "‼️ 違反者は退場を要求されます ‼️<br>🚫 返金なし",
+        rule_title_policy: "⚠️ キャンセルポリシー・お支払い", rule_sub_refund: "📅 返金ポリシー", ref_14: "14日以上前", ref_desc_14: "全額返金（手数料除く）または日程変更", ref_10: "10〜13日前", ref_desc_10: "70%返金（2日以内に差額支払い）", ref_7: "7〜9日前", ref_desc_7: "50%返金", ref_4: "4〜6日前", ref_desc_4: "25%返金", ref_1: "1〜3日前", ref_desc_1: "返金不可",
+        pricing_title: "完全貸切パッケージ", pricing_desc: "人数に合ったプランをお選びください",
+        plan_a_title: "プラン A：会場のみ", plan_b_title: "プラン B：会場 + キャンピングカー", plan_c_title: "プラン C：豪華フルパッケージ", btn_book_a: "プラン A を予約", btn_book_b: "プラン B を予約", btn_book_c: "プラン C を予約",
+        opt_inc_dt392: "（DT392 含む）", opt_inc_starcraft: "（StarCraft 含む）", opt_inc_room: "（ゲストルーム含む）", opt_inc_both_rv: "（StarCraft + DT392 含む）", opt_inc_room_starcraft: "（StarCraft + ルーム含む）", opt_inc_room_dt392: "（DT392 + ルーム含む）", opt_group_contact: "（グループはお問い合わせください）"
       }
     };
 
@@ -664,13 +690,25 @@
     function changeLanguage(lang) {
       currentLang = lang;
       const t = TRANSLATIONS[lang] || TRANSLATIONS['zh'];
-      document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (t && t[key]) {
-          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') element.placeholder = t[key];
-          else element.innerHTML = t[key];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t[key];
+          else el.innerHTML = t[key];
         }
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) el.placeholder = t[key];
+      });
+      document.querySelectorAll('[data-i18n-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-label');
+        if (t[key] !== undefined) el.label = t[key];
+      });
+      const activeBtns = { zh: 'btn-zh', en: 'btn-en', jp: 'btn-jp' };
+      Object.values(activeBtns).forEach(id => { const b = document.getElementById(id); if (b) b.style.background = 'rgba(255,255,255,0.2)'; });
+      const activeBtn = document.getElementById(activeBtns[lang]);
+      if (activeBtn) activeBtn.style.background = 'rgba(255,255,255,0.5)';
       toggleInputs(); calculateTotal();
     }
     window.changeLanguage = changeLanguage;
