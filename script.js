@@ -266,30 +266,39 @@ try {
 function checkCarBedVipAvailability() {
     const carBedOption = document.querySelector('option[value="car_bed_vip"]');
     if (!carBedOption) return;
-    let hasHoliday = false;
+    let hasHoliday = false, hasCNY = false;
     if (selectedDates.length >= 2) {
-        let currentDate = new Date(selectedDates[0]);
-        const endDate = new Date(selectedDates[1]);
-        while (currentDate < endDate) {
-            const dateStr = formatDate(currentDate);
-            if ((HOLIDAYS.includes(dateStr) || CNY_DAYS.includes(dateStr)) && !MAKEUP_DAYS.includes(dateStr)) { hasHoliday = true; break; }
-            currentDate.setDate(currentDate.getDate() + 1);
+        let cur = new Date(selectedDates[0]);
+        const end = new Date(selectedDates[1]);
+        while (cur < end) {
+            const d = formatDate(cur);
+            if (CNY_DAYS.includes(d)) { hasCNY = true; break; }
+            if (HOLIDAYS.includes(d) && !MAKEUP_DAYS.includes(d)) hasHoliday = true;
+            cur.setDate(cur.getDate() + 1);
         }
     }
-    // ✅ 連假期間不再鎖定日曆，改為顯示提示並以一律 $600 計算
-    carBedOption.disabled = false;
-    if (hasHoliday) {
-        carBedOption.text = "🚙 車床天地特約會員 (連假一律 $600)";
-        const campTypeSelect = document.getElementById('campType');
-        if (campTypeSelect.value === 'car_bed_vip') {
-            // 切換至車床天地時提示連假特殊定價
-            const notice = document.getElementById('carBedHolidayNotice');
-            if (notice) notice.classList.remove('hidden');
+    const campTypeSelect = document.getElementById('campType');
+    const holidayNotice = document.getElementById('carBedHolidayNotice');
+    const cnyNotice = document.getElementById('carBedCnyNotice');
+    if (hasCNY) {
+        carBedOption.disabled = true;
+        carBedOption.text = "🚙 車床天地特約會員 (春節期間不開放)";
+        if (campTypeSelect && campTypeSelect.value === 'car_bed_vip') {
+            campTypeSelect.value = "";
+            toggleInputs();
         }
+        if (cnyNotice) cnyNotice.classList.remove('hidden');
+        if (holidayNotice) holidayNotice.classList.add('hidden');
+    } else if (hasHoliday) {
+        carBedOption.disabled = false;
+        carBedOption.text = "🚙 車床天地特約會員 (連假一律 $600)";
+        if (campTypeSelect && campTypeSelect.value === 'car_bed_vip' && holidayNotice) holidayNotice.classList.remove('hidden');
+        if (cnyNotice) cnyNotice.classList.add('hidden');
     } else {
+        carBedOption.disabled = false;
         carBedOption.text = "🚙 車床天地特約會員 (需驗證編號)";
-        const notice = document.getElementById('carBedHolidayNotice');
-        if (notice) notice.classList.add('hidden');
+        if (holidayNotice) holidayNotice.classList.add('hidden');
+        if (cnyNotice) cnyNotice.classList.add('hidden');
     }
 }
 
